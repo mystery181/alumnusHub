@@ -14,15 +14,16 @@ const topAuthContainer = document.getElementById('top-auth-actions');
 const navAuthContainer = document.getElementById('nav-user-actions');
 
 if (user) {
-  // Logged in UI
+  // Logged in UI with Dashboard Quick Link
   const loggedInHtml = `
-    <div class="user-chip">
+    <a href="dashboard.html" class="user-chip" title="Open My Activity & Mentorship Dashboard" style="text-decoration: none; cursor: pointer;">
       <img src="${user.avatar}" alt="${user.name}">
       <div class="user-chip-info">
         <span class="user-chip-name">${user.name}</span>
         <span class="role-badge ${user.role}">${user.role}</span>
       </div>
-    </div>
+    </a>
+    <a href="dashboard.html" class="btn btn-sm btn-outline-primary" style="padding: 4px 12px; font-size: 0.82rem; font-weight: 700;">Dashboard</a>
     <button class="btn-logout" onclick="Auth.logout()">Logout</button>
   `;
 
