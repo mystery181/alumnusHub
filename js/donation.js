@@ -46,6 +46,13 @@ function initiateDonationProcess(e) {
   }
 
   const currentUser = Auth.getUser();
+
+  // Role Restriction: Enrolled students cannot make institutional donations (Reserved strictly for Alumni)
+  if (currentUser && currentUser.role === 'student') {
+    showStudentDonationRestrictedModal();
+    return;
+  }
+
   const donorUniversity = document.getElementById('donor-university').value.trim() || 'University of Allahabad, Prayagraj';
   const donorName = document.getElementById('donor-name').value.trim() || (currentUser ? currentUser.name : 'Alumnus Donor');
   const donorEmail = document.getElementById('donor-email').value.trim() || (currentUser ? currentUser.email : 'donor@alumnus.edu');
@@ -62,6 +69,52 @@ function initiateDonationProcess(e) {
   document.getElementById('otp-method').textContent = getMethodDisplayName(selectedPaymentMethod);
   
   openModal('payment-simulation-modal');
+}
+
+function showStudentDonationRestrictedModal() {
+  let modal = document.getElementById('student-restricted-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'student-restricted-modal';
+    modal.className = 'modal-overlay';
+    document.body.appendChild(modal);
+  }
+
+  modal.innerHTML = `
+    <div class="modal-container" style="max-width: 520px; text-align: center;">
+      <div class="modal-header" style="background: #fff3e0; border-bottom: 1px solid #ffe0b2;">
+        <h3 class="modal-title" style="color: #e65100; display: flex; align-items: center; gap: 8px;">
+          <span>🎓</span> Alumni-Exclusive Contribution
+        </h3>
+        <button class="modal-close-btn" onclick="closeModal('student-restricted-modal')">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 28px 24px;">
+        <div style="font-size: 3.2rem; margin-bottom: 10px;">📚</div>
+        <h3 style="color: var(--primary-dark); margin-bottom: 8px; font-size: 1.25rem;">
+          Students Are the Beneficiaries!
+        </h3>
+        <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 18px;">
+          As an enrolled student, institutional giving is not expected from you. AlumnusHub funds are contributed exclusively by <strong>graduated Alumni</strong> to sponsor student merit scholarships, computer lab GPUs, and campus facilities.
+        </p>
+
+        <div style="background: var(--bg-cream); border: 1.5px solid var(--border-color); border-radius: 10px; padding: 14px; text-align: left; font-size: 0.85rem; margin-bottom: 20px;">
+          <div style="font-weight: 700; color: var(--primary-dark); margin-bottom: 6px;">How you can benefit from alumni funds right now:</div>
+          <ul style="margin: 0; padding-left: 20px; line-height: 1.6;">
+            <li>Book free 1-on-1 mentorship sessions with top alumni</li>
+            <li>Request employee job and internship referrals</li>
+            <li>Attend alumni-sponsored technical workshops & talks</li>
+          </ul>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: center;">
+          <a href="mentorship.html" class="btn btn-primary" style="flex: 1;">Find a Mentor</a>
+          <a href="jobs.html" class="btn btn-outline-primary" style="flex: 1;">Explore Referrals</a>
+        </div>
+      </div>
+    </div>
+  `;
+
+  openModal('student-restricted-modal');
 }
 
 function showDonationAuthGuardModal() {

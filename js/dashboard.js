@@ -53,7 +53,21 @@ function loadDashboardData() {
   renderSessions(user);
   renderConnections(user);
   renderReferrals(user);
-  renderDonations(user);
+
+  // If user is a student, hide the Donations & Receipts tab and metric box
+  const donTabBtn = document.getElementById('tab-btn-donations');
+  const donView = document.getElementById('view-donations');
+  const donMetricBox = document.getElementById('metric-box-donations');
+
+  if (user.role === 'student') {
+    if (donTabBtn) donTabBtn.style.display = 'none';
+    if (donView) donView.style.display = 'none';
+    if (donMetricBox) donMetricBox.style.display = 'none';
+  } else {
+    if (donTabBtn) donTabBtn.style.display = 'flex';
+    if (donMetricBox) donMetricBox.style.display = 'flex';
+    renderDonations(user);
+  }
 }
 
 // ─────────────────────────────────────────────────────────────

@@ -494,7 +494,28 @@
       if (user) {
         document.getElementById('donor-name').value = user.name;
         document.getElementById('donor-email').value = user.email;
-        if (warningEl) warningEl.style.display = 'none';
+        if (warningEl) {
+          if (user.role === 'student') {
+            warningEl.style.display = 'flex';
+            warningEl.style.background = '#eefeef';
+            warningEl.style.borderColor = '#c8e6c9';
+            warningEl.style.color = '#1b5e20';
+            warningEl.innerHTML = `
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 1.2rem;">🎓</span>
+                <span><strong>Student Account Detected:</strong> You are the beneficiary of alumni contributions! Institutional donations are reserved for graduated Alumni.</span>
+              </div>
+              <a href="mentorship.html" class="btn btn-sm btn-primary" style="padding: 4px 14px;">Explore Mentors &rarr;</a>
+            `;
+            if (submitBtn) {
+              submitBtn.innerHTML = '🎓 Alumni Exclusive (Students Benefit Here) &rarr;';
+              submitBtn.classList.remove('btn-accent');
+              submitBtn.classList.add('btn-secondary');
+            }
+          } else {
+            warningEl.style.display = 'none';
+          }
+        }
       } else {
         if (warningEl) warningEl.style.display = 'flex';
         if (submitBtn) {
