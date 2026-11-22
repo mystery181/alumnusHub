@@ -143,6 +143,114 @@ const DEFAULT_DATA = {
       sessionsCompleted: 27
     },
     {
+      id: "usr_alumni_8",
+      name: "Adv. Rajeshwar Nath Mishra",
+      email: "adv.rajeshwar@supremecourt.in",
+      role: "alumni",
+      department: "Law (LL.B / LL.M)",
+      batch: "2015",
+      company: "Supreme Court of India & High Court",
+      designation: "Senior Advocate & Legal Counsel",
+      domain: "Law, Judiciary & Corporate Legal",
+      location: "New Delhi & Prayagraj",
+      skills: ["Constitutional Law", "Corporate Litigation", "Arbitration", "Intellectual Property"],
+      avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
+      linkedin: "https://linkedin.com/in/adv-rajeshwar-mishra",
+      bio: "Distinguished legal counsel. Guiding students in cracking Judicial Services (PCS-J), LL.M prep, and corporate law careers.",
+      availableForMentorship: true,
+      sessionsCompleted: 31
+    },
+    {
+      id: "usr_alumni_9",
+      name: "Priyanka Deshmukh, IAS",
+      email: "priyanka.deshmukh@nic.in",
+      role: "alumni",
+      department: "B.A. / Civil Services",
+      batch: "2017",
+      company: "Ministry of Personnel & Public Administration",
+      designation: "Indian Administrative Service (IAS) Officer",
+      domain: "Civil Services & Public Administration",
+      location: "New Delhi",
+      skills: ["UPSC CSE Strategy", "Public Policy", "Ethics & Governance", "Interview Guidance"],
+      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
+      linkedin: "https://linkedin.com/in/priyanka-deshmukh-ias",
+      bio: "UPSC CSE All India Rank holder. Mentoring aspirants on answer writing, essay strategy, and personality tests.",
+      availableForMentorship: true,
+      sessionsCompleted: 42
+    },
+    {
+      id: "usr_alumni_10",
+      name: "Dr. Sandeep Vardhan",
+      email: "dr.sandeep@aiims.edu",
+      role: "alumni",
+      department: "Medicine & Health Sciences",
+      batch: "2016",
+      company: "AIIMS New Delhi",
+      designation: "Associate Professor & Senior Surgeon",
+      domain: "Healthcare, Medicine & Bio-Tech",
+      location: "New Delhi",
+      skills: ["Clinical Research", "Surgical Science", "Medical Technology", "Public Health"],
+      avatar: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=200&q=80",
+      linkedin: "https://linkedin.com/in/dr-sandeep-vardhan",
+      bio: "Medical educator and surgeon. Mentoring candidates in healthcare tech, postgraduate medical entrance, and clinical research.",
+      availableForMentorship: true,
+      sessionsCompleted: 19
+    },
+    {
+      id: "usr_alumni_11",
+      name: "Kavita Ramachandran",
+      email: "kavita.r@tatasons.com",
+      role: "alumni",
+      department: "B.Com / Finance",
+      batch: "2018",
+      company: "Tata Sons / Tata Capital",
+      designation: "Vice President - Investment Banking & M&A",
+      domain: "Banking, Finance & Investment",
+      location: "Mumbai, Maharashtra",
+      skills: ["Financial Modeling", "Valuation", "M&A", "Chartered Financial Analysis (CFA)"],
+      avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80",
+      linkedin: "https://linkedin.com/in/kavita-ramachandran",
+      bio: "Finance leader guiding commerce and management students in cracking Wall Street, Dalal Street, and top investment banks.",
+      availableForMentorship: true,
+      sessionsCompleted: 26
+    },
+    {
+      id: "usr_alumni_12",
+      name: "Siddharth Sen",
+      email: "siddharth.sen@hindustantimes.com",
+      role: "alumni",
+      department: "Media & Mass Communication",
+      batch: "2019",
+      company: "National News Network",
+      designation: "Senior Investigative Journalist & Chief Editor",
+      domain: "Journalism, Media & Communications",
+      location: "Noida / New Delhi",
+      skills: ["Investigative Reporting", "Digital Media", "Documentary Filmmaking", "Broadcast"],
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      linkedin: "https://linkedin.com/in/siddharth-sen-media",
+      bio: "Investigative journalist helping students build portfolios, master digital storytelling, and break into mainstream news media.",
+      availableForMentorship: true,
+      sessionsCompleted: 15
+    },
+    {
+      id: "usr_alumni_13",
+      name: "Harshita Agarwal",
+      email: "harshita@ecoventure.org",
+      role: "alumni",
+      department: "B.Tech / MBA",
+      batch: "2020",
+      company: "GreenRoot CleanTech (Funded Series-A)",
+      designation: "Co-Founder & Chief Executive Officer",
+      domain: "Entrepreneurship & Startups",
+      location: "Bengaluru, Karnataka",
+      skills: ["Venture Capital Pitching", "Product-Market Fit", "Go-To-Market", "Fundraising"],
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      linkedin: "https://linkedin.com/in/harshita-agarwal-founder",
+      bio: "Forbes 30U30 Nominee. Passionate about helping student founders build MVPs, pitch angel investors, and raise pre-seed capital.",
+      availableForMentorship: true,
+      sessionsCompleted: 33
+    },
+    {
       id: "usr_student_1",
       name: "Ayush Saxena",
       email: "student@alumnus.edu",
@@ -368,6 +476,107 @@ const DEFAULT_DATA = {
     }
   ],
 
+  jobs: [
+    {
+      id: "job_1",
+      title: "Associate Software Development Engineer (SDE-1)",
+      company: "Google India",
+      location: "Bengaluru / Hyderabad (Hybrid)",
+      type: "Full-Time",
+      postedBy: "Aman Verma (Google SWE, Batch '21)",
+      alumniId: "usr_alumni_1",
+      domain: "Engineering & Tech",
+      experience: "0-2 Years / 2025-2026 Batch",
+      salaryRange: "₹22 - 28 LPA",
+      tags: ["C++", "Java", "Python", "DSA", "Distributed Systems"],
+      applyUrl: "https://careers.google.com",
+      description: "Direct team referral for fresh engineering grads in Google Cloud & Core Systems. Fast-track screening for applicants who clear preliminary resume review.",
+      referralsCount: 4
+    },
+    {
+      id: "job_2",
+      title: "Cloud Solutions & DevOps Trainee",
+      company: "Microsoft IDC",
+      location: "Hyderabad / Noida",
+      type: "Full-Time",
+      postedBy: "Pooja Trivedi (Microsoft Architect, Batch '20)",
+      alumniId: "usr_alumni_2",
+      domain: "Cloud & Infrastructure",
+      experience: "Fresher / 0-1 Years",
+      salaryRange: "₹16 - 20 LPA",
+      tags: ["Azure", "Docker", "Linux", "Kubernetes", "PowerShell"],
+      applyUrl: "https://careers.microsoft.com",
+      description: "Looking for enthusiastic BCA, MCA, and B.Tech grads with strong Linux and cloud fundamentals. Internal hiring priority for our alma mater.",
+      referralsCount: 7
+    },
+    {
+      id: "job_3",
+      title: "Investment Banking & Corporate Finance Analyst",
+      company: "Tata Capital / Tata Sons",
+      location: "Mumbai, Maharashtra",
+      type: "Full-Time",
+      postedBy: "Kavita Ramachandran (VP Investment Banking, Batch '18)",
+      alumniId: "usr_alumni_11",
+      domain: "Finance & Banking",
+      experience: "0-2 Years (B.Com / MBA / Eco)",
+      salaryRange: "₹14 - 18 LPA",
+      tags: ["Financial Modeling", "Valuation", "Excel", "Equity Research"],
+      applyUrl: "https://tatacapital.com/careers",
+      description: "Direct referral into M&A and corporate valuations desk. High learning curve, direct client exposure, and deal closing mentorship.",
+      referralsCount: 3
+    },
+    {
+      id: "job_4",
+      title: "Junior Legal Associate & Judicial Researcher",
+      company: "Apex Legal Partners (Supreme Court Chamber)",
+      location: "New Delhi",
+      type: "Full-Time / Apprenticeship",
+      postedBy: "Adv. Rajeshwar Mishra (Senior Advocate, Batch '15)",
+      alumniId: "usr_alumni_8",
+      domain: "Law & Legal Services",
+      experience: "Fresher LL.B / LL.M",
+      salaryRange: "₹8 - 12 LPA + Litigation Perks",
+      tags: ["Constitutional Law", "Legal Drafting", "Court Briefs", "Arbitration"],
+      applyUrl: "https://barcouncilofindia.org",
+      description: "Chamber apprenticeship for hardworking law graduates. Daily exposure to Supreme Court and High Court proceedings, drafting petitions and cross-examinations.",
+      referralsCount: 2
+    },
+    {
+      id: "job_5",
+      title: "Associate Product Manager (APM) Intern",
+      company: "Amazon Operations",
+      location: "Bengaluru, Karnataka",
+      type: "Internship (6 Months)",
+      postedBy: "Ananya Roy (Senior PM, Batch '21)",
+      alumniId: "usr_alumni_4",
+      domain: "Product Management",
+      experience: "Pre-Final / Final Year (MBA / B.Tech)",
+      salaryRange: "₹75,000 / month stipend",
+      tags: ["Product Roadmaps", "SQL", "A/B Testing", "User Metrics"],
+      applyUrl: "https://amazon.jobs",
+      description: "Fast-track APM internship leading to full-time PPO. Direct referral with portfolio and resume guidance before internal submission.",
+      referralsCount: 9
+    },
+    {
+      id: "job_6",
+      title: "Public Policy & Governance Research Fellow",
+      company: "Centre for Policy & Administrative Excellence",
+      location: "New Delhi",
+      type: "Fellowship (1 Year)",
+      postedBy: "Priyanka Deshmukh, IAS (Civil Services, Batch '17)",
+      alumniId: "usr_alumni_9",
+      domain: "Civil Services & Governance",
+      experience: "Graduates across any discipline",
+      salaryRange: "₹50,000 / month Fellowship",
+      tags: ["Public Policy", "Socio-Economic Research", "Governance", "Analytics"],
+      applyUrl: "https://niti.gov.in",
+      description: "Ideal for UPSC / State PCS aspirants wanting hands-on exposure to national welfare policy formulation, scheme implementation, and government documentation.",
+      referralsCount: 5
+    }
+  ],
+
+  referralApplications: [],
+
   highlights: [
     {
       type: "alumni",
@@ -392,14 +601,16 @@ const DEFAULT_DATA = {
 
 // Storage Layer - Always keep data fresh and updated with multi-course mentors
 function initStorage() {
-  const isV4 = localStorage.getItem("alumnushub_multicourse_v4");
-  if (!isV4) {
+  const isV5 = localStorage.getItem("alumnushub_multicourse_v5");
+  if (!isV5) {
     localStorage.setItem("alumnushub_users", JSON.stringify(DEFAULT_DATA.users));
     localStorage.setItem("alumnushub_events", JSON.stringify(DEFAULT_DATA.events));
     localStorage.setItem("alumnushub_donations", JSON.stringify(DEFAULT_DATA.donations));
     localStorage.setItem("alumnushub_mentorships", JSON.stringify(DEFAULT_DATA.mentorshipSessions));
+    localStorage.setItem("alumnushub_jobs", JSON.stringify(DEFAULT_DATA.jobs));
+    localStorage.setItem("alumnushub_referrals", JSON.stringify(DEFAULT_DATA.referralApplications));
     localStorage.setItem("alumnushub_highlights", JSON.stringify(DEFAULT_DATA.highlights));
-    localStorage.setItem("alumnushub_multicourse_v4", "true");
+    localStorage.setItem("alumnushub_multicourse_v5", "true");
     localStorage.setItem("alumnushub_initialized", "true");
   }
 }
@@ -416,6 +627,12 @@ const DB = {
 
   getMentorships: () => JSON.parse(localStorage.getItem("alumnushub_mentorships") || "[]"),
   saveMentorships: (mentorships) => localStorage.setItem("alumnushub_mentorships", JSON.stringify(mentorships)),
+
+  getJobs: () => JSON.parse(localStorage.getItem("alumnushub_jobs") || "[]"),
+  saveJobs: (jobs) => localStorage.setItem("alumnushub_jobs", JSON.stringify(jobs)),
+
+  getReferrals: () => JSON.parse(localStorage.getItem("alumnushub_referrals") || "[]"),
+  saveReferrals: (refs) => localStorage.setItem("alumnushub_referrals", JSON.stringify(refs)),
 
   getCurrentUser: () => {
     const userJson = localStorage.getItem("alumnushub_current_user");

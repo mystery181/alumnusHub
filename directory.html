@@ -28,6 +28,7 @@
       <li><a href="events.html" class="nav-link ">Events</a></li>
       <li><a href="mentorship.html" class="nav-link ">Mentorship</a></li>
       <li><a href="directory.html" class="nav-link active">Alumni Directory</a></li>
+      <li><a href="jobs.html" class="nav-link ">Job Referrals</a></li>
       <li><a href="donation.html" class="nav-link ">Donate</a></li>
       <li><a href="about.html" class="nav-link ">About</a></li>
     </ul>
@@ -45,33 +46,57 @@
     </div>
 
     <!-- Search Controls -->
-    <div style="background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 30px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px;">
+    <div style="background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 30px; display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 14px; align-items: end;">
       <div>
-        <label class="form-label">Search by Name, Company, or Skill</label>
-        <input type="text" class="form-control" placeholder="Search e.g. Aman, Google, Python, Product..." oninput="dirSearchQuery = this.value; renderAlumniDirectory();">
+        <label class="form-label">Search Name, Role, or Company</label>
+        <input type="text" id="dir-search-input" class="form-control" placeholder="Search e.g. Google, Law, IAS, Tata, Surgeon, ML..." oninput="dirSearchQuery = this.value; renderAlumniDirectory();">
       </div>
       <div>
         <label class="form-label">Graduation Batch</label>
-        <select class="form-select" onchange="dirBatchFilter = this.value; renderAlumniDirectory();">
+        <select id="dir-batch-select" class="form-select" onchange="dirBatchFilter = this.value; renderAlumniDirectory();">
           <option value="All">All Batches</option>
           <option value="2022">Batch 2022</option>
           <option value="2021">Batch 2021</option>
           <option value="2020">Batch 2020</option>
           <option value="2019">Batch 2019</option>
           <option value="2018">Batch 2018</option>
+          <option value="2017">Batch 2017</option>
+          <option value="2016">Batch 2016</option>
+          <option value="2015">Batch 2015</option>
         </select>
       </div>
       <div>
-        <label class="form-label">Degree / Program</label>
-        <select class="form-select" onchange="dirDeptFilter = this.value; renderAlumniDirectory();">
-          <option value="All">All Programs</option>
-          <option value="B.Tech">B.Tech</option>
-          <option value="BCA">BCA</option>
-          <option value="B.Sc">B.Sc</option>
+        <label class="form-label">Degree / Stream</label>
+        <select id="dir-dept-select" class="form-select" onchange="dirDeptFilter = this.value; renderAlumniDirectory();">
+          <option value="All">All Streams</option>
+          <option value="B.Tech">B.Tech (Engineering)</option>
+          <option value="BCA">BCA / Computing</option>
           <option value="MCA">MCA</option>
-          <option value="MBA">MBA</option>
-          <option value="M.Tech">M.Tech</option>
-          <option value="Other">Other Programs</option>
+          <option value="MBA">MBA / Management</option>
+          <option value="B.Sc">B.Sc / Science</option>
+          <option value="Law">Law (LL.B / LL.M)</option>
+          <option value="Civil">Civil Services / Arts</option>
+          <option value="Medicine">Medicine & Healthcare</option>
+          <option value="Commerce">Commerce / B.Com</option>
+          <option value="Media">Media & Journalism</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Industry Domain</label>
+        <select id="dir-domain-select" class="form-select" onchange="dirDomainFilter = this.value; renderAlumniDirectory();">
+          <option value="All">All Disciplines</option>
+          <option value="Artificial Intelligence">AI & Machine Learning</option>
+          <option value="Cloud">Cloud & DevOps</option>
+          <option value="Web">Full Stack Web Dev</option>
+          <option value="Product">Product & Strategy</option>
+          <option value="Data">Data Analytics</option>
+          <option value="Security">Cyber Security</option>
+          <option value="Law">Law & Judiciary</option>
+          <option value="Civil Services">Civil Services (IAS/Govt)</option>
+          <option value="Healthcare">Healthcare & Medicine</option>
+          <option value="Banking">Banking & Investment</option>
+          <option value="Media">Journalism & Media</option>
+          <option value="Entrepreneurship">Startups & Venture</option>
         </select>
       </div>
     </div>
@@ -197,6 +222,7 @@
   <script src="js/data.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/mentorship.js"></script>
   <script src="js/directory.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
