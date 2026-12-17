@@ -178,9 +178,9 @@ const FirebaseService = {
       department: profileData.department || "B.Tech",
       batch: profileData.batch || "2026",
       phone: profileData.phone || "",
-      avatar: profileData.avatar || (profileData.role === 'alumni'
-        ? "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
-        : "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80"),
+      avatar: profileData.avatar || (typeof getInitialsAvatar === 'function'
+        ? getInitialsAvatar(profileData.name, profileData.role)
+        : ""),
       joinedDate: new Date().toISOString().split('T')[0]
     };
 
@@ -277,7 +277,7 @@ const FirebaseService = {
       role: expectedRole || "student",
       department: "B.Tech",
       batch: "2026",
-      avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80"
+      avatar: typeof getInitialsAvatar === 'function' ? getInitialsAvatar(cleanId.split('@')[0], expectedRole || "student") : ""
     };
 
     DB.setCurrentUser(userToLogin);
@@ -320,22 +320,35 @@ const FirebaseService = {
         };
       }
 
-      // New user via Google — create a profile
+      // New user via Google — create a profile matching selected role
+      const assignedRole = expectedRole === 'alumni' ? 'alumni' : 'student';
+      const displayName = firebaseUser.displayName || cleanEmail.split('@')[0];
       const newUser = {
         id: firebaseUser.uid,
         firebaseAuth: true,
         email: cleanEmail,
-        name: firebaseUser.displayName || cleanEmail.split('@')[0],
-        role: expectedRole || "student",
+        name: displayName,
+        role: assignedRole,
         department: "B.Tech",
-        batch: "2026",
+        batch: assignedRole === 'alumni' ? "2022" : "2026",
         phone: firebaseUser.phoneNumber || "",
-        avatar: firebaseUser.photoURL || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
-        joinedDate: new Date().toISOString().split('T')[0],
-        rollNo: "B.Tech/2026/" + Math.floor(100 + Math.random() * 900),
-        currentSemester: "Semester 5",
-        interests: ["Technology", "Career Guidance"]
+        avatar: firebaseUser.photoURL || (typeof getInitialsAvatar === 'function' ? getInitialsAvatar(displayName, assignedRole) : ""),
+        joinedDate: new Date().toISOString().split('T')[0]
       };
+
+      if (assignedRole === 'alumni') {
+        newUser.company = "Alumni Network Partner";
+        newUser.designation = "Industry Professional";
+        newUser.domain = "Technology & Engineering";
+        newUser.skills = ["Mentorship", "Career Guidance"];
+        newUser.availableForMentorship = true;
+        newUser.sessionsCompleted = 0;
+        newUser.bio = "Alumnus eager to support current students across all disciplines.";
+      } else {
+        newUser.rollNo = "B.Tech/2026/" + Math.floor(100 + Math.random() * 900);
+        newUser.currentSemester = "Semester 5";
+        newUser.interests = ["Technology", "Career Guidance"];
+      }
 
       // Save to Firestore (with timeout — skip if not set up)
       if (firebaseDb) {

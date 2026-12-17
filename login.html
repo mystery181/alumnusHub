@@ -194,6 +194,7 @@
       <li><a href="events.html" class="nav-link ">Events</a></li>
       <li><a href="mentorship.html" class="nav-link ">Mentorship</a></li>
       <li><a href="directory.html" class="nav-link ">Alumni Directory</a></li>
+      <li><a href="jobs.html" class="nav-link ">Job Referrals</a></li>
       <li><a href="donation.html" class="nav-link ">Donate</a></li>
       <li><a href="about.html" class="nav-link ">About</a></li>
     </ul>
@@ -206,7 +207,7 @@
     <div class="section-header-center">
       <h1 class="section-title">Welcome to AlumnusHub</h1>
       <p class="section-subtitle">
-        Sign in to your portal or register a new profile across B.Tech, BCA, B.Sc, MCA, MBA, and M.Tech programs.
+        Sign in to your account or register as a Student or Alumnus.
       </p>
       <div style="display: inline-flex; align-items: center; gap: 8px; background: #fff3e0; border: 1px solid #ffe0b2; color: #e65100; font-size: 0.82rem; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-top: 10px;">
         <span>🔥</span> Powered by Firebase Authentication
@@ -214,128 +215,71 @@
     </div>
 
     <div class="auth-box">
-      <!-- 4 Switchable Tabs: Student, Alumni, Admin, Register -->
+      <!-- 2 Clean Switchable Tabs: Login & Register -->
       <div class="auth-tabs">
-        <button class="auth-tab-btn active" id="tab-btn-student" onclick="switchAuthTab('student')">Student Login</button>
-        <button class="auth-tab-btn" id="tab-btn-alumni" onclick="switchAuthTab('alumni')">Alumni Login</button>
-        <button class="auth-tab-btn" id="tab-btn-admin" onclick="switchAuthTab('admin')">Admin Login</button>
+        <button class="auth-tab-btn active" id="tab-btn-login" onclick="switchAuthTab('login')">Login</button>
         <button class="auth-tab-btn" id="tab-btn-register" onclick="switchAuthTab('register')">Register</button>
       </div>
 
       <div class="auth-content">
 
-        <!-- ═══════════════ STUDENT LOGIN ═══════════════ -->
-        <div id="view-student" class="auth-view">
-          <!-- Status bar -->
-          <div id="status-student" class="auth-status-bar"></div>
+        <!-- ═══════════════ UNIFIED LOGIN ═══════════════ -->
+        <div id="view-login" class="auth-view">
+          <div id="status-login" class="auth-status-bar"></div>
 
-          <form onsubmit="handleLoginSubmit(event, 'student')">
+          <form onsubmit="handleUnifiedLoginSubmit(event)">
             <div class="form-group">
-              <label class="form-label">Student Email</label>
-              <input type="text" id="student-id" class="form-control" placeholder="e.g. student@alumnus.edu" required>
+              <label class="form-label">Email Address or Roll Number</label>
+              <input type="text" id="login-id" class="form-control" placeholder="e.g. student@alumnus.edu or alumni@tech.com" required>
             </div>
             <div class="form-group">
               <label class="form-label">Password</label>
               <div class="password-wrapper">
-                <input type="password" id="student-pwd" class="form-control" placeholder="Enter your password" required>
-                <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('student-pwd', this)">👁️</button>
+                <input type="password" id="login-pwd" class="form-control" placeholder="Enter your password" required>
+                <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('login-pwd', this)">👁️</button>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary" id="btn-login-student" style="width: 100%;">Login as Student</button>
+            <button type="submit" class="btn btn-primary" id="btn-login-unified" style="width: 100%;">Sign In</button>
           </form>
 
-          <a class="forgot-password-link" onclick="openResetModal('student')">🔑 Forgot Password?</a>
-
-          <div class="divider-or">or continue with</div>
-
-          <button class="btn-google" id="btn-google-student" onclick="handleGoogleLogin('student')">
-            <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-            Sign in with Google
-          </button>
-
-          <div class="demo-accounts-panel">
-            <div class="demo-accounts-title">⚡ Instant Demo Student Login</div>
-            <button class="demo-btn" onclick="fillAndLogin('student@alumnus.edu', 'student')">
-              <span><strong>Ayush Saxena</strong> (B.Tech • 5th Sem)</span>
-              <span style="color: var(--accent-terracotta);">One-Click &rarr;</span>
-            </button>
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <a class="forgot-password-link" onclick="openResetModal('login')">🔑 Forgot Password?</a>
+            <a class="forgot-password-link" style="color: var(--text-muted);" onclick="switchAuthTab('register')">New here? Create an account &rarr;</a>
           </div>
-        </div>
-
-        <!-- ═══════════════ ALUMNI LOGIN ═══════════════ -->
-        <div id="view-alumni" class="auth-view" style="display: none;">
-          <div id="status-alumni" class="auth-status-bar"></div>
-
-          <form onsubmit="handleLoginSubmit(event, 'alumni')">
-            <div class="form-group">
-              <label class="form-label">Registered Alumni Email</label>
-              <input type="email" id="alumni-id" class="form-control" placeholder="e.g. alumni@tech.com" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Password</label>
-              <div class="password-wrapper">
-                <input type="password" id="alumni-pwd" class="form-control" placeholder="Enter your password" required>
-                <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('alumni-pwd', this)">👁️</button>
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary" id="btn-login-alumni" style="width: 100%;">Login as Alumni</button>
-          </form>
-
-          <a class="forgot-password-link" onclick="openResetModal('alumni')">🔑 Forgot Password?</a>
 
           <div class="divider-or">or continue with</div>
 
-          <button class="btn-google" id="btn-google-alumni" onclick="handleGoogleLogin('alumni')">
+          <button class="btn-google" id="btn-google-login" onclick="handleGoogleLogin(null)">
             <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
             Sign in with Google
           </button>
 
           <div class="demo-accounts-panel">
-            <div class="demo-accounts-title">⚡ Instant Demo Alumni Logins</div>
+            <div class="demo-accounts-title">⚡ Instant Demo Logins</div>
             <div class="demo-btn-group">
-              <button class="demo-btn" onclick="fillAndLogin('alumni@tech.com', 'alumni')">
-                <span><strong>Aman Verma</strong> (Google • B.Tech '21)</span>
+              <button type="button" class="demo-btn" onclick="fillAndLogin('student@alumnus.edu', 'student')">
+                <span><strong>Ayush Saxena</strong> • Student (B.Tech 5th Sem)</span>
                 <span style="color: var(--accent-terracotta);">Login &rarr;</span>
               </button>
-              <button class="demo-btn" onclick="fillAndLogin('ananya.r@amazon.com', 'alumni')">
-                <span><strong>Ananya Roy</strong> (Amazon • MBA '21)</span>
+              <button type="button" class="demo-btn" onclick="fillAndLogin('alumni@tech.com', 'alumni')">
+                <span><strong>Aman Verma</strong> • Alumnus (Google • B.Tech '21)</span>
                 <span style="color: var(--accent-terracotta);">Login &rarr;</span>
               </button>
-              <button class="demo-btn" onclick="fillAndLogin('pooja.t@cloudcorp.com', 'alumni')">
-                <span><strong>Pooja Trivedi</strong> (Microsoft • BCA '20)</span>
+              <button type="button" class="demo-btn" onclick="fillAndLogin('ananya.r@amazon.com', 'alumni')">
+                <span><strong>Ananya Roy</strong> • Alumna (Amazon • MBA '21)</span>
+                <span style="color: var(--accent-terracotta);">Login &rarr;</span>
+              </button>
+              <button type="button" class="demo-btn" onclick="fillAndLogin('pooja.t@cloudcorp.com', 'alumni')">
+                <span><strong>Pooja Trivedi</strong> • Alumna (Microsoft • BCA '20)</span>
                 <span style="color: var(--accent-terracotta);">Login &rarr;</span>
               </button>
             </div>
           </div>
-        </div>
 
-        <!-- ═══════════════ ADMIN LOGIN ═══════════════ -->
-        <div id="view-admin" class="auth-view" style="display: none;">
-          <div id="status-admin" class="auth-status-bar"></div>
-
-          <form onsubmit="handleLoginSubmit(event, 'admin')">
-            <div class="form-group">
-              <label class="form-label">Institutional Admin Email</label>
-              <input type="email" id="admin-id" class="form-control" placeholder="e.g. admin@alumnus.edu" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Master Password</label>
-              <div class="password-wrapper">
-                <input type="password" id="admin-pwd" class="form-control" placeholder="Enter admin password" required>
-                <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('admin-pwd', this)">👁️</button>
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary" id="btn-login-admin" style="width: 100%;">Login as Administrator</button>
-          </form>
-
-          <a class="forgot-password-link" onclick="openResetModal('admin')">🔑 Forgot Password?</a>
-
-          <div class="demo-accounts-panel">
-            <div class="demo-accounts-title">⚡ Instant Demo Admin Login</div>
-            <button class="demo-btn" onclick="fillAndLogin('admin@alumnus.edu', 'admin')">
-              <span><strong>Dr. Arvind Kumar Sharma</strong> (HoD CSE)</span>
-              <span style="color: var(--accent-terracotta);">Login &rarr;</span>
-            </button>
+          <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-color); text-align: center;">
+            <a href="javascript:void(0)" onclick="openAdminPortalModal()" style="font-size: 0.8rem; color: var(--text-muted); text-decoration: none; font-weight: 600;">
+              🏛️ Institutional Administrator? <span style="color: var(--primary-dark); text-decoration: underline;">Open Admin Access</span>
+            </a>
           </div>
         </div>
 
@@ -343,9 +287,12 @@
         <div id="view-register" class="auth-view" style="display: none;">
           <div id="status-register" class="auth-status-bar"></div>
 
-          <div style="display: flex; gap: 10px; margin-bottom: 18px;">
-            <button type="button" class="pill-btn pill-btn-fill" id="reg-toggle-student" onclick="toggleRegRole('student')" style="flex: 1; padding: 6px;">Student Sign Up</button>
-            <button type="button" class="pill-btn pill-btn-outline" id="reg-toggle-alumni" onclick="toggleRegRole('alumni')" style="flex: 1; padding: 6px;">Alumni Sign Up</button>
+          <div style="margin-bottom: 18px;">
+            <label class="form-label" style="margin-bottom: 8px; display: block;">I am registering as a:</label>
+            <div style="display: flex; gap: 10px;">
+              <button type="button" class="pill-btn pill-btn-fill" id="reg-toggle-student" onclick="toggleRegRole('student')" style="flex: 1; padding: 8px;">🎓 Current Student</button>
+              <button type="button" class="pill-btn pill-btn-outline" id="reg-toggle-alumni" onclick="toggleRegRole('alumni')" style="flex: 1; padding: 8px;">💼 Graduated Alumnus</button>
+            </div>
           </div>
 
           <form onsubmit="handleRegisterSubmit(event)">
@@ -372,6 +319,7 @@
                   <option value="MCA">MCA (Master of Computer Applications)</option>
                   <option value="MBA">MBA (Management & Tech)</option>
                   <option value="M.Tech">M.Tech (Engineering & Research)</option>
+                  <option value="Law">Law (LL.B / LL.M)</option>
                   <option value="Other">Other University Program</option>
                 </select>
               </div>
@@ -420,7 +368,7 @@
 
           <div class="divider-or">or register with</div>
 
-          <button class="btn-google" id="btn-google-register" onclick="handleGoogleLogin('student')">
+          <button class="btn-google" id="btn-google-register" onclick="handleGoogleRegister()">
             <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
             Sign up with Google
           </button>
@@ -510,6 +458,47 @@
     </div>
   </div>
 
+  <!-- Institutional Admin Access Modal (Separated from Student/Alumni Login) -->
+  <div id="admin-login-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 460px;">
+      <div class="modal-header" style="background: #3e2723; color: #ffffff;">
+        <h3 class="modal-title" style="color: #ffffff; display: flex; align-items: center; gap: 8px;">
+          <span>🏛️</span> Institutional Admin Portal
+        </h3>
+        <button class="modal-close-btn" style="color: #ffffff;" onclick="closeModal('admin-login-modal')">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 26px;">
+        <div id="status-admin" class="auth-status-bar"></div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+          Restricted access for university administrators, HoDs, and Alumni Relations coordinators.
+        </p>
+
+        <form onsubmit="handleAdminLoginSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Institutional Admin Email</label>
+            <input type="email" id="admin-id" class="form-control" placeholder="e.g. admin@alumnus.edu" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Master Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="admin-pwd" class="form-control" placeholder="Enter admin password" required>
+              <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('admin-pwd', this)">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="btn-login-admin" style="width: 100%;">Sign In as Administrator</button>
+        </form>
+
+        <div class="demo-accounts-panel" style="margin-top: 18px;">
+          <div class="demo-accounts-title">⚡ Demo Admin Access</div>
+          <button type="button" class="demo-btn" onclick="fillAndLogin('admin@alumnus.edu', 'admin', 'admin')">
+            <span><strong>Dr. Arvind Kumar Sharma</strong> (HoD CSE)</span>
+            <span style="color: var(--accent-terracotta);">Login &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Common Auth Guard Modal -->
   <div id="auth-guard-modal" class="modal-overlay">
     <div class="modal-container">
@@ -575,20 +564,26 @@
 
   <script>
     // ──────────────────────────────────────────────
-    // Tab Switching
+    // Tab Switching (Unified Login & Register)
     // ──────────────────────────────────────────────
-    function switchAuthTab(role) {
+    function switchAuthTab(tab) {
+      const normalizedTab = (tab === 'register') ? 'register' : 'login';
       document.querySelectorAll('.auth-tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.auth-view').forEach(v => v.style.display = 'none');
 
-      const targetBtn = document.getElementById('tab-btn-' + role);
-      const targetView = document.getElementById('view-' + role);
+      const targetBtn = document.getElementById('tab-btn-' + normalizedTab);
+      const targetView = document.getElementById('view-' + normalizedTab);
       if (targetBtn) targetBtn.classList.add('active');
       if (targetView) targetView.style.display = 'block';
     }
 
+    function openAdminPortalModal() {
+      hideStatusBar('admin');
+      openModal('admin-login-modal');
+    }
+
     // ──────────────────────────────────────────────
-    // Registration Role Toggle
+    // Registration Role Toggle (Student vs Alumni)
     // ──────────────────────────────────────────────
     function toggleRegRole(role) {
       document.getElementById('reg-role').value = role;
@@ -596,17 +591,20 @@
       const submitBtn = document.getElementById('reg-submit-btn');
       const sToggle = document.getElementById('reg-toggle-student');
       const aToggle = document.getElementById('reg-toggle-alumni');
+      const batchInput = document.getElementById('reg-batch');
 
       if (role === 'alumni') {
         extra.style.display = 'block';
         submitBtn.textContent = 'Register Alumni Account';
         aToggle.className = 'pill-btn pill-btn-fill';
         sToggle.className = 'pill-btn pill-btn-outline';
+        if (batchInput && batchInput.value === '2026') batchInput.value = '2021';
       } else {
         extra.style.display = 'none';
         submitBtn.textContent = 'Register Student Account';
         sToggle.className = 'pill-btn pill-btn-fill';
         aToggle.className = 'pill-btn pill-btn-outline';
+        if (batchInput && batchInput.value === '2021') batchInput.value = '2026';
       }
     }
 
@@ -678,92 +676,109 @@
     }
 
     // ──────────────────────────────────────────────
-    // Login Handler
+    // Unified Login Handler (Auto-detects Student / Alumni / Admin)
     // ──────────────────────────────────────────────
-    async function handleLoginSubmit(e, role) {
-      e.preventDefault();
-      const idInput = document.getElementById(role + '-id');
-      const pwdInput = document.getElementById(role + '-pwd');
-      const btn = document.getElementById('btn-login-' + role);
-
-      const origText = btn.textContent;
+    async function executeLogin(identifier, password, expectedRole, statusTarget, btn, defaultBtnText) {
       btn.textContent = "Authenticating...";
       btn.disabled = true;
-      showStatusBar(role, 'loading', 'Connecting to Firebase...');
+      showStatusBar(statusTarget, 'loading', 'Connecting to Firebase...');
 
       try {
-        const res = await Auth.login(idInput.value, pwdInput.value, role);
+        const res = await Auth.login(identifier, password, expectedRole);
 
         if (res.success) {
-          showStatusBar(role, 'success', '✅ ' + (res.message || 'Login successful!'));
+          showStatusBar(statusTarget, 'success', '✅ ' + (res.message || 'Login successful!'));
           showToast("Welcome back, " + res.user.name + "!", "success");
           const urlParams = new URLSearchParams(window.location.search);
           const redirect = urlParams.get('redirect') || 'index.html';
           setTimeout(() => window.location.href = redirect, 800);
         } else {
-          showStatusBar(role, 'error', '❌ ' + res.message);
+          showStatusBar(statusTarget, 'error', '❌ ' + res.message);
           showToast(res.message, "error");
         }
       } catch (err) {
-        showStatusBar(role, 'error', '❌ ' + err.message);
+        showStatusBar(statusTarget, 'error', '❌ ' + err.message);
         showToast("Authentication Error: " + err.message, "error");
       } finally {
-        btn.textContent = origText;
+        btn.textContent = defaultBtnText;
         btn.disabled = false;
       }
     }
 
+    async function handleUnifiedLoginSubmit(e) {
+      e.preventDefault();
+      const idInput = document.getElementById('login-id');
+      const pwdInput = document.getElementById('login-pwd');
+      const btn = document.getElementById('btn-login-unified');
+      await executeLogin(idInput.value, pwdInput.value, null, 'login', btn, 'Sign In');
+    }
+
+    async function handleAdminLoginSubmit(e) {
+      e.preventDefault();
+      const idInput = document.getElementById('admin-id');
+      const pwdInput = document.getElementById('admin-pwd');
+      const btn = document.getElementById('btn-login-admin');
+      await executeLogin(idInput.value, pwdInput.value, 'admin', 'admin', btn, 'Sign In as Administrator');
+    }
+
     // ──────────────────────────────────────────────
-    // Google Sign-In Handler
+    // Google Sign-In / Sign-Up Handler
     // ──────────────────────────────────────────────
-    async function handleGoogleLogin(role) {
-      const btnId = 'btn-google-' + role;
-      const btn = document.getElementById(btnId) || document.getElementById('btn-google-register');
+    const GOOGLE_BTN_SVG = `<svg viewBox="0 0 24 24" style="width:18px;height:18px"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>`;
+
+    async function handleGoogleLogin(expectedRole, statusTarget = 'login', btnId = 'btn-google-login') {
+      const btn = document.getElementById(btnId);
+      const defaultLabel = statusTarget === 'register' ? 'Sign up with Google' : 'Sign in with Google';
       if (btn) {
         btn.disabled = true;
         btn.innerHTML = '<span class="spinner"></span> Connecting to Google...';
       }
 
-      showStatusBar(role, 'loading', 'Opening Google Sign-In...');
+      showStatusBar(statusTarget, 'loading', 'Opening Google Sign-In...');
 
       try {
-        const res = await Auth.loginWithGoogle(role);
+        const res = await Auth.loginWithGoogle(expectedRole);
 
         if (res.success) {
-          showStatusBar(role, 'success', '✅ ' + res.message);
+          showStatusBar(statusTarget, 'success', '✅ ' + res.message);
           showToast(res.message, "success");
           const urlParams = new URLSearchParams(window.location.search);
           const redirect = urlParams.get('redirect') || 'index.html';
           setTimeout(() => window.location.href = redirect, 800);
         } else {
-          showStatusBar(role, 'error', '❌ ' + res.message);
+          showStatusBar(statusTarget, 'error', '❌ ' + res.message);
           showToast(res.message, "error");
         }
       } catch (err) {
-        showStatusBar(role, 'error', '❌ ' + err.message);
+        showStatusBar(statusTarget, 'error', '❌ ' + err.message);
         showToast("Google Sign-In Error: " + err.message, "error");
       } finally {
         if (btn) {
           btn.disabled = false;
-          btn.innerHTML = `<svg viewBox="0 0 24 24" style="width:18px;height:18px"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg> Sign in with Google`;
+          btn.innerHTML = `${GOOGLE_BTN_SVG} ${defaultLabel}`;
         }
       }
+    }
+
+    function handleGoogleRegister() {
+      const selectedRole = document.getElementById('reg-role').value || 'student';
+      return handleGoogleLogin(selectedRole, 'register', 'btn-google-register');
     }
 
     // ──────────────────────────────────────────────
     // Demo Quick Login
     // ──────────────────────────────────────────────
-    async function fillAndLogin(email, role) {
-      showStatusBar(role, 'loading', 'Logging in as demo user...');
+    async function fillAndLogin(email, role, statusTarget = 'login') {
+      showStatusBar(statusTarget, 'loading', 'Logging in as demo user...');
       const res = await Auth.login(email, 'password123', role);
       if (res.success) {
-        showStatusBar(role, 'success', '✅ Logged in as ' + res.user.name);
+        showStatusBar(statusTarget, 'success', '✅ Logged in as ' + res.user.name);
         showToast("Logged in as " + res.user.name + " (" + res.user.role + ")", "success");
         const urlParams = new URLSearchParams(window.location.search);
         const redirect = urlParams.get('redirect') || 'index.html';
         setTimeout(() => window.location.href = redirect, 600);
       } else {
-        showStatusBar(role, 'error', '❌ ' + res.message);
+        showStatusBar(statusTarget, 'error', '❌ ' + res.message);
       }
     }
 
@@ -903,16 +918,24 @@
       const urlParams = new URLSearchParams(window.location.search);
       const tab = urlParams.get('tab');
       const role = urlParams.get('role');
-      if (tab === 'register') {
-        switchAuthTab('register');
-      } else if (role) {
-        switchAuthTab(role);
-      }
 
       // If user is already logged in, redirect to home
       if (Auth.isLoggedIn()) {
         const redirect = urlParams.get('redirect') || 'index.html';
         window.location.href = redirect;
+        return;
+      }
+
+      if (tab === 'register') {
+        switchAuthTab('register');
+        if (role === 'alumni' || role === 'student') {
+          toggleRegRole(role);
+        }
+      } else {
+        switchAuthTab('login');
+        if (role === 'admin') {
+          openAdminPortalModal();
+        }
       }
     });
   </script>

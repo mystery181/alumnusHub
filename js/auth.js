@@ -94,7 +94,7 @@ const Auth = {
       batch: formData.batch || "2026",
       currentSemester: formData.currentSemester || "Semester 5",
       interests: formData.interests ? formData.interests.split(',').map(s => s.trim()) : ["Engineering", "Software"],
-      avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
+      avatar: typeof getInitialsAvatar === 'function' ? getInitialsAvatar(formData.name, "student") : "",
       phone: formData.phone || ""
     };
 
@@ -141,7 +141,7 @@ const Auth = {
       domain: formData.domain || "Technology",
       location: formData.location || "India",
       skills: formData.skills ? formData.skills.split(',').map(s => s.trim()) : [],
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      avatar: typeof getInitialsAvatar === 'function' ? getInitialsAvatar(formData.name, "alumni") : "",
       linkedin: formData.linkedin || "",
       bio: formData.bio || "Alumnus eager to support current students.",
       availableForMentorship: true,

@@ -38,8 +38,6 @@ function renderEventsList(containerId = 'events-grid', limit = null) {
     return;
   }
 
-  const isLoggedIn = Auth.isLoggedIn();
-
   container.innerHTML = events.map(evt => `
     <div class="event-card" onclick="handleEventClick('${evt.id}')" style="cursor: pointer;">
       <div class="event-card-img-wrap">
@@ -64,10 +62,7 @@ function renderEventsList(containerId = 'events-grid', limit = null) {
         </div>
 
         <div class="event-card-footer">
-          <span class="auth-lock-hint">
-            ${isLoggedIn ? '🔓 Full Access Granted' : '🔒 Login Required for Full Details'}
-          </span>
-          <button class="btn btn-sm btn-primary" onclick="event.stopPropagation(); handleEventClick('${evt.id}')">
+          <button class="btn btn-sm btn-primary" style="width: 100%;" onclick="event.stopPropagation(); handleEventClick('${evt.id}')">
             View Details & RSVP →
           </button>
         </div>

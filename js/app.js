@@ -5,7 +5,17 @@
 document.addEventListener('DOMContentLoaded', () => {
 renderHeaderAuthState();
 initGlobalModals();
+renderInitialsAvatars();
 });
+
+function renderInitialsAvatars() {
+  if (typeof getInitialsAvatar !== 'function') return;
+  document.querySelectorAll('img[data-avatar-name]').forEach(img => {
+    const name = img.getAttribute('data-avatar-name');
+    const role = img.getAttribute('data-avatar-role') || 'alumni';
+    img.src = getInitialsAvatar(name, role);
+  });
+}
 
 // Update topbar and navbar based on active user login state
 function renderHeaderAuthState() {
@@ -14,10 +24,11 @@ const topAuthContainer = document.getElementById('top-auth-actions');
 const navAuthContainer = document.getElementById('nav-user-actions');
 
 if (user) {
+  const avatarSrc = user.avatar || (typeof getInitialsAvatar === 'function' ? getInitialsAvatar(user.name, user.role) : '');
   // Logged in UI with Dashboard Quick Link
   const loggedInHtml = `
     <a href="dashboard.html" class="user-chip" title="Open My Activity & Mentorship Dashboard" style="text-decoration: none; cursor: pointer;">
-      <img src="${user.avatar}" alt="${user.name}">
+      <img src="${avatarSrc}" alt="${user.name}">
       <div class="user-chip-info">
         <span class="user-chip-name">${user.name}</span>
         <span class="role-badge ${user.role}">${user.role}</span>

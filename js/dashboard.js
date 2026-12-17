@@ -29,7 +29,9 @@ function loadDashboardData() {
 
   // Render Header Profile
   const avatarEl = document.getElementById('dash-avatar');
-  if (avatarEl && user.avatar) avatarEl.src = user.avatar;
+  if (avatarEl) {
+    avatarEl.src = user.avatar || (typeof getInitialsAvatar === 'function' ? getInitialsAvatar(user.name, user.role) : avatarEl.src);
+  }
 
   const nameEl = document.getElementById('dash-name');
   if (nameEl) nameEl.textContent = user.name;

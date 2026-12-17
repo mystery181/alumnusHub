@@ -3,6 +3,144 @@
  * Multi-Disciplinary Network: B.Tech, BCA, MCA, MBA, B.Sc, M.Tech
  */
 
+const AVATAR_PALETTES = [
+  ['#4e342e', '#795548'],
+  ['#bf360c', '#e64a19'],
+  ['#1b5e20', '#2e7d32'],
+  ['#283593', '#3949ab'],
+  ['#6a1b9a', '#8e24aa'],
+  ['#00695c', '#00897b'],
+  ['#8d4e1f', '#b86b2b'],
+  ['#880e4f', '#ad1457']
+];
+
+function extractAvatarInitials(name) {
+  if (!name || typeof name !== 'string') return 'AH';
+  const cleaned = name
+    .replace(/,\s*(IAS|IPS|Ph\.?D\.?)\b/gi, '')
+    .replace(/^(Dr\.?|Adv\.?|Prof\.?|Mr\.?|Mrs\.?|Ms\.?)\s+/i, '')
+    .trim();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'AH';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function getInitialsAvatar(name, role = 'alumni') {
+  const initials = extractAvatarInitials(name);
+  let hash = 0;
+  const seed = (name || 'AlumnusHub') + role;
+  for (let i = 0; i < seed.length; i++) {
+    hash = ((hash << 5) - hash) + seed.charCodeAt(i);
+    hash |= 0;
+  }
+  const [c1, c2] = AVATAR_PALETTES[Math.abs(hash) % AVATAR_PALETTES.length];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+    <defs>
+      <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="100%" stop-color="${c2}"/>
+      </linearGradient>
+    </defs>
+    <rect width="200" height="200" fill="url(#g)"/>
+    <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3"/>
+    <text x="100" y="106" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="74" font-weight="800" letter-spacing="2">${initials}</text>
+  </svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+
+function getEventBannerSvg(theme) {
+  const banners = {
+    'tech-talk': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+      <defs>
+        <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2c1810"/>
+          <stop offset="55%" stop-color="#4e342e"/>
+          <stop offset="100%" stop-color="#bf360c"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="420" fill="url(#bg1)"/>
+      <g stroke="rgba(255,255,255,0.08)" stroke-width="1.5">
+        <line x1="0" y1="80" x2="800" y2="80"/><line x1="0" y1="160" x2="800" y2="160"/>
+        <line x1="0" y1="240" x2="800" y2="240"/><line x1="0" y1="320" x2="800" y2="320"/>
+        <line x1="160" y1="0" x2="160" y2="420"/><line x1="320" y1="0" x2="320" y2="420"/>
+        <line x1="480" y1="0" x2="480" y2="420"/><line x1="640" y1="0" x2="640" y2="420"/>
+      </g>
+      <circle cx="620" cy="140" r="95" fill="rgba(255,171,145,0.12)" stroke="rgba(255,171,145,0.35)" stroke-width="2"/>
+      <circle cx="620" cy="140" r="55" fill="rgba(255,255,255,0.08)"/>
+      <text x="620" y="152" text-anchor="middle" fill="#ffccbc" font-family="Consolas, monospace" font-size="42" font-weight="700">&lt;/&gt;</text>
+      <rect x="64" y="128" width="185" height="32" rx="16" fill="rgba(255,255,255,0.14)"/>
+      <text x="156" y="149" text-anchor="middle" fill="#ffab91" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">ALUMNI TECH TALK</text>
+      <text x="64" y="218" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">Tier-1 Interviews &amp;</text>
+      <text x="64" y="266" fill="#ffccbc" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">System Design</text>
+      <text x="64" y="316" fill="rgba(255,255,255,0.75)" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="500">DSA Roadmap • Scalable Architecture • Live Q&amp;A</text>
+    </svg>`,
+    'workshop': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+      <defs>
+        <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1a237e"/>
+          <stop offset="55%" stop-color="#283593"/>
+          <stop offset="100%" stop-color="#00695c"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="420" fill="url(#bg2)"/>
+      <g fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.25)" stroke-width="2">
+        <rect x="530" y="95" width="90" height="90" rx="14"/>
+        <rect x="640" y="95" width="90" height="90" rx="14"/>
+        <rect x="585" y="205" width="90" height="90" rx="14"/>
+      </g>
+      <line x1="575" y1="185" x2="615" y2="205" stroke="#80cbc4" stroke-width="3"/>
+      <line x1="685" y1="185" x2="645" y2="205" stroke="#80cbc4" stroke-width="3"/>
+      <rect x="64" y="128" width="195" height="32" rx="16" fill="rgba(255,255,255,0.14)"/>
+      <text x="161" y="149" text-anchor="middle" fill="#80cbc4" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">HANDS-ON LAB</text>
+      <text x="64" y="218" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">AWS Cloud &amp;</text>
+      <text x="64" y="266" fill="#b2dfdb" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">Microservices</text>
+      <text x="64" y="316" fill="rgba(255,255,255,0.78)" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="500">Docker Containers • CI/CD Pipelines • Live Coding</text>
+    </svg>`,
+    'reunion': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+      <defs>
+        <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#3e2723"/>
+          <stop offset="50%" stop-color="#6d1b1b"/>
+          <stop offset="100%" stop-color="#b86b2b"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="420" fill="url(#bg3)"/>
+      <g fill="rgba(255,224,178,0.12)" stroke="rgba(255,224,178,0.3)" stroke-width="2">
+        <path d="M530 330 L530 190 Q625 110 720 190 L720 330 Z"/>
+        <rect x="555" y="220" width="28" height="110" rx="4"/>
+        <rect x="611" y="220" width="28" height="110" rx="4"/>
+        <rect x="667" y="220" width="28" height="110" rx="4"/>
+        <rect x="515" y="330" width="220" height="16" rx="4"/>
+      </g>
+      <rect x="64" y="128" width="215" height="32" rx="16" fill="rgba(255,255,255,0.15)"/>
+      <text x="171" y="149" text-anchor="middle" fill="#ffe082" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">CAMPUS CONVOCATION</text>
+      <text x="64" y="218" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">Grand Alumni</text>
+      <text x="64" y="266" fill="#ffe082" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">Reunion Summit</text>
+      <text x="64" y="316" fill="rgba(255,255,255,0.8)" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="500">University Auditorium • All Batches &amp; Disciplines</text>
+    </svg>`,
+    'cyber': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+      <defs>
+        <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0d1b2a"/>
+          <stop offset="55%" stop-color="#1b263b"/>
+          <stop offset="100%" stop-color="#1b5e20"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="420" fill="url(#bg4)"/>
+      <path d="M625 95 L710 132 L710 215 C710 272 672 315 625 335 C578 315 540 272 540 215 L540 132 Z" fill="rgba(129,199,132,0.14)" stroke="rgba(165,214,167,0.45)" stroke-width="3"/>
+      <path d="M598 215 L618 235 L656 190" fill="none" stroke="#a5d6a7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="64" y="128" width="205" height="32" rx="16" fill="rgba(255,255,255,0.14)"/>
+      <text x="166" y="149" text-anchor="middle" fill="#a5d6a7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">SECURITY MASTERCLASS</text>
+      <text x="64" y="218" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">Cybersecurity &amp;</text>
+      <text x="64" y="266" fill="#a5d6a7" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">Zero Trust Defense</text>
+      <text x="64" y="316" fill="rgba(255,255,255,0.78)" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="500">Threat Intelligence • Incident Response • Webinar</text>
+    </svg>`
+  };
+  const svg = banners[theme] || banners['tech-talk'];
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+
 const DEFAULT_DATA = {
   users: [
     {
@@ -12,7 +150,7 @@ const DEFAULT_DATA = {
       role: "admin",
       department: "Computer Science & Engineering",
       designation: "Head of Department & Alumni Patron",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Dr. Arvind Kumar Sharma", "admin"),
       phone: "+91 98765 43210",
       joinedDate: "2018-07-10"
     },
@@ -28,7 +166,7 @@ const DEFAULT_DATA = {
       domain: "Artificial Intelligence & ML",
       location: "Bengaluru, Karnataka",
       skills: ["Python", "TensorFlow", "System Design", "Distributed Systems"],
-      avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Aman Verma", "alumni"),
       linkedin: "https://linkedin.com/in/amanverma-alumnus",
       bio: "B.Tech CSE Graduate. Guiding juniors across B.Tech, BCA, and MCA in cracking Tier-1 tech interviews.",
       availableForMentorship: true,
@@ -46,7 +184,7 @@ const DEFAULT_DATA = {
       domain: "Cloud & DevOps",
       location: "Hyderabad, Telangana",
       skills: ["Azure", "Docker", "Kubernetes", "DevOps", "Microservices"],
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Pooja Trivedi", "alumni"),
       linkedin: "https://linkedin.com/in/poojatrivedi-alumnus",
       bio: "BCA Alumna specializing in enterprise cloud architecture. Helping with Azure certifications and DevOps.",
       availableForMentorship: true,
@@ -64,7 +202,7 @@ const DEFAULT_DATA = {
       domain: "Full Stack Web Development",
       location: "Gurugram, Haryana",
       skills: ["React", "Node.js", "MongoDB", "Next.js", "TypeScript"],
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Rohit Srivastava", "alumni"),
       linkedin: "https://linkedin.com/in/rohitsrivastava-alumnus",
       bio: "B.Tech Alumnus. Full-stack lead passionate about scalable web architecture and live code reviews.",
       availableForMentorship: true,
@@ -82,7 +220,7 @@ const DEFAULT_DATA = {
       domain: "Product & Business Strategy",
       location: "Bengaluru, Karnataka",
       skills: ["Product Management", "FinTech", "Agile Leadership", "Business Analytics"],
-      avatar: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Ananya Roy", "alumni"),
       linkedin: "https://linkedin.com/in/ananyaroy-alumnus",
       bio: "MBA Alumna. Eager to mentor MBA and engineering students in product management and consulting roles.",
       availableForMentorship: true,
@@ -100,7 +238,7 @@ const DEFAULT_DATA = {
       domain: "Data Science & Analytics",
       location: "Mumbai, Maharashtra",
       skills: ["PowerBI", "SQL", "Python", "Tableau", "Statistical Modeling"],
-      avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Sneha Patel", "alumni"),
       linkedin: "https://linkedin.com/in/snehapatel-alumnus",
       bio: "B.Sc Computer Science graduate. Helping students translate academic projects to industry data analytics.",
       availableForMentorship: true,
@@ -118,7 +256,7 @@ const DEFAULT_DATA = {
       domain: "Cyber Security",
       location: "Noida, Uttar Pradesh",
       skills: ["Ethical Hacking", "Network Defense", "Penetration Testing", "Zero Trust"],
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Vikram Singhania", "alumni"),
       linkedin: "https://linkedin.com/in/vikramsinghania-alumnus",
       bio: "MCA Alumnus. Specialist in enterprise threat intelligence and zero-trust cybersecurity frameworks.",
       availableForMentorship: true,
@@ -136,7 +274,7 @@ const DEFAULT_DATA = {
       domain: "Artificial Intelligence & ML",
       location: "Bengaluru, Karnataka",
       skills: ["Deep Learning", "CUDA", "PyTorch", "Computer Vision", "LLMs"],
-      avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Megha Singhal", "alumni"),
       linkedin: "https://linkedin.com/in/meghasinghal-alumnus",
       bio: "M.Tech CSE Alumna. Mentoring students targeting research laboratories, core AI engineering, and PhD applications.",
       availableForMentorship: true,
@@ -154,7 +292,7 @@ const DEFAULT_DATA = {
       domain: "Law, Judiciary & Corporate Legal",
       location: "New Delhi & Prayagraj",
       skills: ["Constitutional Law", "Corporate Litigation", "Arbitration", "Intellectual Property"],
-      avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Adv. Rajeshwar Nath Mishra", "alumni"),
       linkedin: "https://linkedin.com/in/adv-rajeshwar-mishra",
       bio: "Distinguished legal counsel. Guiding students in cracking Judicial Services (PCS-J), LL.M prep, and corporate law careers.",
       availableForMentorship: true,
@@ -172,7 +310,7 @@ const DEFAULT_DATA = {
       domain: "Civil Services & Public Administration",
       location: "New Delhi",
       skills: ["UPSC CSE Strategy", "Public Policy", "Ethics & Governance", "Interview Guidance"],
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Priyanka Deshmukh, IAS", "alumni"),
       linkedin: "https://linkedin.com/in/priyanka-deshmukh-ias",
       bio: "UPSC CSE All India Rank holder. Mentoring aspirants on answer writing, essay strategy, and personality tests.",
       availableForMentorship: true,
@@ -190,7 +328,7 @@ const DEFAULT_DATA = {
       domain: "Healthcare, Medicine & Bio-Tech",
       location: "New Delhi",
       skills: ["Clinical Research", "Surgical Science", "Medical Technology", "Public Health"],
-      avatar: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Dr. Sandeep Vardhan", "alumni"),
       linkedin: "https://linkedin.com/in/dr-sandeep-vardhan",
       bio: "Medical educator and surgeon. Mentoring candidates in healthcare tech, postgraduate medical entrance, and clinical research.",
       availableForMentorship: true,
@@ -208,7 +346,7 @@ const DEFAULT_DATA = {
       domain: "Banking, Finance & Investment",
       location: "Mumbai, Maharashtra",
       skills: ["Financial Modeling", "Valuation", "M&A", "Chartered Financial Analysis (CFA)"],
-      avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Kavita Ramachandran", "alumni"),
       linkedin: "https://linkedin.com/in/kavita-ramachandran",
       bio: "Finance leader guiding commerce and management students in cracking Wall Street, Dalal Street, and top investment banks.",
       availableForMentorship: true,
@@ -226,7 +364,7 @@ const DEFAULT_DATA = {
       domain: "Journalism, Media & Communications",
       location: "Noida / New Delhi",
       skills: ["Investigative Reporting", "Digital Media", "Documentary Filmmaking", "Broadcast"],
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Siddharth Sen", "alumni"),
       linkedin: "https://linkedin.com/in/siddharth-sen-media",
       bio: "Investigative journalist helping students build portfolios, master digital storytelling, and break into mainstream news media.",
       availableForMentorship: true,
@@ -244,7 +382,7 @@ const DEFAULT_DATA = {
       domain: "Entrepreneurship & Startups",
       location: "Bengaluru, Karnataka",
       skills: ["Venture Capital Pitching", "Product-Market Fit", "Go-To-Market", "Fundraising"],
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Harshita Agarwal", "alumni"),
       linkedin: "https://linkedin.com/in/harshita-agarwal-founder",
       bio: "Forbes 30U30 Nominee. Passionate about helping student founders build MVPs, pitch angel investors, and raise pre-seed capital.",
       availableForMentorship: true,
@@ -260,7 +398,7 @@ const DEFAULT_DATA = {
       currentSemester: "Semester 5",
       batch: "2026",
       interests: ["Full Stack Web Development", "AI/ML", "Cloud Systems"],
-      avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
+      avatar: getInitialsAvatar("Ayush Saxena", "student"),
       phone: "+91 91234 56789"
     }
   ],
@@ -278,8 +416,8 @@ const DEFAULT_DATA = {
       venue: "Online Conference Room 1",
       speakerName: "Aman Verma",
       speakerRole: "Senior Software Engineer @ Google (B.Tech '21)",
-      speakerAvatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80",
-      thumbnail: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80",
+      speakerAvatar: getInitialsAvatar("Aman Verma", "alumni"),
+      thumbnail: getEventBannerSvg("tech-talk"),
       summary: "Gain first-hand insights on DSA mastery, system design rounds, and resume building strategies directly from a Google alumnus.",
       fullDisclosure: {
         agenda: [
@@ -306,8 +444,8 @@ const DEFAULT_DATA = {
       venue: "Main Computer Center, Lab 3 & Online",
       speakerName: "Rohit Srivastava",
       speakerRole: "Full Stack Lead Engineer @ Amazon (B.Tech '19)",
-      speakerAvatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
-      thumbnail: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
+      speakerAvatar: getInitialsAvatar("Rohit Srivastava", "alumni"),
+      thumbnail: getEventBannerSvg("workshop"),
       summary: "A practical live coding session covering containerization with Docker and automated deployment using AWS ECS and CloudFormation.",
       fullDisclosure: {
         agenda: [
@@ -334,8 +472,8 @@ const DEFAULT_DATA = {
       venue: "University Central Auditorium & Convocation Lawn",
       speakerName: "Distinguished Alumni Panel",
       speakerRole: "Leaders across B.Tech, BCA, MCA, MBA & B.Sc Batches",
-      speakerAvatar: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=200&q=80",
-      thumbnail: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80",
+      speakerAvatar: getInitialsAvatar("Alumni Panel", "alumni"),
+      thumbnail: getEventBannerSvg("reunion"),
       summary: "Reconnect with your professors, batchmates, and seniors! Enjoy cultural events, panel discussions, gala dinner, and awards.",
       fullDisclosure: {
         agenda: [
@@ -363,8 +501,8 @@ const DEFAULT_DATA = {
       venue: "Online Webinar Portal",
       speakerName: "Vikram Singhania",
       speakerRole: "Lead Security Analyst @ TCS Cyber Defense (MCA '18)",
-      speakerAvatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
-      thumbnail: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
+      speakerAvatar: getInitialsAvatar("Vikram Singhania", "alumni"),
+      thumbnail: getEventBannerSvg("cyber"),
       summary: "Understand how modern fortune-500 companies protect mission-critical systems against ransomware, zero-day exploits, and supply-chain attacks.",
       fullDisclosure: {
         agenda: [
@@ -601,16 +739,35 @@ const DEFAULT_DATA = {
 
 // Storage Layer - Always keep data fresh and updated with multi-course mentors
 function initStorage() {
-  const isV5 = localStorage.getItem("alumnushub_multicourse_v5");
-  if (!isV5) {
-    localStorage.setItem("alumnushub_users", JSON.stringify(DEFAULT_DATA.users));
+  const isV6 = localStorage.getItem("alumnushub_multicourse_v6");
+  if (!isV6) {
+    // Preserve any custom-registered users while refreshing default avatars
+    const existingUsers = JSON.parse(localStorage.getItem("alumnushub_users") || "[]");
+    const defaultIds = new Set(DEFAULT_DATA.users.map(u => u.id));
+    const customUsers = existingUsers
+      .filter(u => !defaultIds.has(u.id))
+      .map(u => ({
+        ...u,
+        avatar: (!u.avatar || u.avatar.includes('unsplash.com'))
+          ? getInitialsAvatar(u.name, u.role)
+          : u.avatar
+      }));
+
+    localStorage.setItem("alumnushub_users", JSON.stringify([...DEFAULT_DATA.users, ...customUsers]));
     localStorage.setItem("alumnushub_events", JSON.stringify(DEFAULT_DATA.events));
     localStorage.setItem("alumnushub_donations", JSON.stringify(DEFAULT_DATA.donations));
     localStorage.setItem("alumnushub_mentorships", JSON.stringify(DEFAULT_DATA.mentorshipSessions));
     localStorage.setItem("alumnushub_jobs", JSON.stringify(DEFAULT_DATA.jobs));
     localStorage.setItem("alumnushub_referrals", JSON.stringify(DEFAULT_DATA.referralApplications));
     localStorage.setItem("alumnushub_highlights", JSON.stringify(DEFAULT_DATA.highlights));
-    localStorage.setItem("alumnushub_multicourse_v5", "true");
+
+    const currentUser = JSON.parse(localStorage.getItem("alumnushub_current_user") || "null");
+    if (currentUser && (!currentUser.avatar || currentUser.avatar.includes('unsplash.com'))) {
+      currentUser.avatar = getInitialsAvatar(currentUser.name, currentUser.role);
+      localStorage.setItem("alumnushub_current_user", JSON.stringify(currentUser));
+    }
+
+    localStorage.setItem("alumnushub_multicourse_v6", "true");
     localStorage.setItem("alumnushub_initialized", "true");
   }
 }

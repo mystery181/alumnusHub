@@ -79,8 +79,8 @@ function renderAlumniDirectory() {
         <a href="${alum.linkedin || 'https://linkedin.com'}" target="_blank" class="btn btn-outline-primary btn-sm" style="flex: 0.8; text-align: center;">
           LinkedIn
         </a>
-        <button class="btn btn-primary btn-sm" style="flex: 1.2; display: flex; align-items: center; justify-content: center; gap: 5px;" onclick="handleAlumniConnect('${alum.id}')">
-          <span>🤝</span> Connect
+        <button class="btn btn-primary btn-sm" style="flex: 1.2; display: flex; align-items: center; justify-content: center;" onclick="handleAlumniConnect('${alum.id}')">
+          Connect
         </button>
       </div>
     </div>
