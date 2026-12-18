@@ -383,6 +383,13 @@ const FirebaseService = {
       if (error.code === 'auth/popup-blocked') {
         return { success: false, message: "Pop-up was blocked by your browser. Please allow pop-ups for this site." };
       }
+      if (error.code === 'auth/unauthorized-domain') {
+        const host = typeof window !== 'undefined' && window.location ? window.location.hostname : 'this domain';
+        return {
+          success: false,
+          message: `Domain "${host}" is not authorized in Firebase. Add "${host}" in Firebase Console → Authentication → Settings → Authorized domains.`
+        };
+      }
       console.error("Google Sign-In error:", error);
       return { success: false, message: "Google Sign-In failed: " + error.message };
     }
